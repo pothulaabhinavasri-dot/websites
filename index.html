@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Money Grow</title>
+
+<style>
+    body {
+        background: url('btc.jpg') no-repeat center center fixed;
+        background-size: cover;
+        font-family: Arial, sans-serif;
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .login-box {
+        background: rgba(0,0,0,0.7);
+        padding: 30px;
+        width: 320px;
+        border-radius: 10px;
+        color: white;
+        text-align: center;
+    }
+
+    h2 {
+        font-size: 44px;
+        font-style: italic;
+        margin-bottom: 20px;
+    }
+
+    input {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0;
+        border-radius: 5px;
+        border: none;
+    }
+
+    button {
+        width: 100%;
+        padding: 10px;
+        background: gold;
+        border: none;
+        font-size: 16px;
+        cursor: pointer;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="login-box">
+    <h2>D$$p W$b Mon$y</h2>
+
+    <input type="text" id="username" placeholder=" Create new UserName" required>
+    <input type="password" id="password" placeholder="Password" required>
+    <input type="password" id="confirm" placeholder="Confirm Password" required>
+
+    <button onclick="login()">Login</button>
+</div>
+
+<script>
+    function login() {
+        const username = document.getElementById("username").value;
+        const password = document.getElementById("password").value;
+        const confirm = document.getElementById("confirm").value;
+
+        if (!username || !password || !confirm) {
+            alert("Fill all fields");
+            return;
+        }
+
+        if (password !== confirm) {
+            alert("Passwords do not match");
+            return;
+        }
+
+        // STORE DATA (Local Storage)
+        localStorage.setItem("username", username);
+
+        // GO TO NEXT PAGE
+        window.location.href = "welcome.html";
+    }
+</script>
+
+</body>
+</html>
